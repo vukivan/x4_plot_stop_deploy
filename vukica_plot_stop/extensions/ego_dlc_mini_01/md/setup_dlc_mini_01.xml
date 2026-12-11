@@ -81,14 +81,6 @@
             <set_job_active activate="false" job="'paranid_expeditionary_patrol_l_sector'" successor="'trinity_expeditionary_patrol_l_sector'"/>
           </actions>
         </cue>
-        <cue name="Debug_Activate_Trinity_Faction">
-          <conditions>
-            <event_cue_signalled/>
-          </conditions>
-          <actions>
-            <set_faction_active faction="faction.trinity" active="true"/>
-          </actions>
-        </cue>
       </cues>
     </cue>
   </add>

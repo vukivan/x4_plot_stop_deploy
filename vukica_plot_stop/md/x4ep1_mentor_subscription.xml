@@ -423,7 +423,8 @@
   <remove sel="//cue[@name='First_Meeting']/patch"/>
   <remove sel="//cue[@name='SHORTCUT_Research']"/>
   <remove sel="//cue[@name='Phase_Research']/patch"/>
-  <replace sel="//cue[@name='Datavaults']/cues/cue/conditions/check_value/@value">$CurrentPhase != Phase_BosoOffer</replace>
+  <replace sel="//cue[@name='Datavaults']/cues/cue/conditions/check_value/@value">@$BoronMet</replace>
+  <add sel="//cue[@name='Datavaults']/cues/cue/conditions/check_value" type="@comment">only after Boso has been met at the HQ</add>
   <remove sel="//cue[@name='Datavaults_Create_Mission']/patch"/>
   <remove sel="//cue[@name='RM_DeliverResources']/patch"/>
   <remove sel="//cue[@name='Patch_RM_DeliverResources_MANTIS_1326']"/>

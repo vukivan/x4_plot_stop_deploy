@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8'?>
+<diff>
+  <remove sel="//macro[@name='Zone002_Cluster_411_Sector001_macro']/connections/connection/macro/properties"/>
+  <remove sel="//properties"/>
+</diff>
