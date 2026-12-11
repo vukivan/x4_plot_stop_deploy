@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<diff>
+  <remove sel="//cue[@name='Setup_Persistent_Characters']"/>
+  <remove sel="//cue[@name='Debug']"/>
+  <replace sel="//cue[@name='Ship_Encounter']/actions/do_if[@value='md.Story_Paranid.Buccaneers_Stage_3_DeclareWar.state == cuestate.complete']">
+    <set_value name="$BettyLines" exact="[[30229101],[30229102],[30229104]]"/>
+  </replace>
+  <remove sel="//cue[@name='Ship_Encounter']/actions/do_else[1]"/>
+  <remove sel="//cue[@name='Ship_Encounter']/actions/do_if"/>
+  <remove sel="//cue[@name='Ship_Encounter']/actions/do_elseif[@value='md.Story_Paranid.Buccaneers_Stage_1_ActivatePirateJobs.state == cuestate.complete']"/>
+  <remove sel="//cue[@name='Ship_Encounter']/actions/do_elseif"/>
+  <remove sel="//cue[@name='Ship_Encounter']/actions/do_else"/>
+  <remove sel="//cue[@name='Ship_Encounter_Dialog_Betty']/@onfail"/>
+  <remove sel="//cue[@name='Ship_Encounter_Dialog_Betty']/conditions"/>
+  <remove sel="//cue[@name='Ship_Encounter_Dialog_Boso']"/>
+  <remove sel="//cue[@name='Ship_Encounter_Dialog_Dal']"/>
+  <replace sel="//do_if[@value='md.Story_Paranid.Buccaneers_Stage_3_DeclareWar.state == cuestate.complete']">
+    <set_value name="$BettyLines" exact="[[30229201],[30229102],[30229204]]"/>
+  </replace>
+  <remove sel="//do_else[1]"/>
+  <remove sel="//cue[@name='Station_Encounter']/actions/do_if"/>
+  <remove sel="//do_elseif[@value='md.Story_Paranid.Buccaneers_Stage_1_ActivatePirateJobs.state == cuestate.complete']"/>
+  <remove sel="//do_elseif"/>
+  <remove sel="//do_else"/>
+  <remove sel="//cue[@name='Station_Encounter_Dialog_Betty']/@onfail"/>
+  <remove sel="//cue[@name='Station_Encounter_Dialog_Betty']/conditions"/>
+  <remove sel="//cue[@name='Station_Encounter_Dialog_Boso']"/>
+  <remove sel="//cue[@name='Station_Encounter_Dialog_Dal']"/>
+</diff>

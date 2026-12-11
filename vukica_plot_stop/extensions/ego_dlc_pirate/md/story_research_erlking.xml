@@ -1,7 +1,47 @@
 <?xml version='1.0' encoding='utf-8'?>
 <diff>
+  <remove sel="//library[@name='CheckBoso']"/>
+  <remove sel="//library[@name='CheckDal']"/>
   <replace sel="//cue[@name='Player_ApproachSignal_StoryCheck']/actions/do_if">
     <signal_cue cue="$ApproachSignalCue"/>
   </replace>
   <remove sel="//cue[@name='Player_ApproachSignal_StoryCheck']/actions/do_else"/>
+  <replace sel="//cue[@name='Player_Approach_BattleshipXL_Far_Message']/actions/include_actions[@ref='CheckBoso']">
+    <set_value name="$Dialog_Actors" exact="[$BettyActor]"/>
+  </replace>
+  <replace sel="//cue[@name='Player_Approach_BattleshipXL_Far_Message']/actions/include_actions">
+    <set_value name="$Dialog_CutsceneKeys" exact="[$CharacterCutsceneTable.{$BettyActor}]"/>
+  </replace>
+  <replace sel="//cue[@name='Player_Approach_BattleshipXL_Far_Message']/actions/do_if">
+    <set_value name="$Dialog_Lines" exact="[                            [[519]],                            ]"/>
+  </replace>
+  <replace sel="//cue[@name='Player_Approach_BattleshipXL_Far_Message']/actions/do_elseif">
+    <set_value name="$Dialog_EndSignalCues" exact="[Player_Next_Approach_Reset]"/>
+  </replace>
+  <remove sel="//cue[@name='Player_Approach_BattleshipXL_Far_Message']/actions/do_else"/>
+  <remove sel="//cue[@name='Boarding_Successful']/actions/include_actions[@ref='CheckBoso']"/>
+  <remove sel="//cue[@name='Boarding_Successful']/actions/include_actions"/>
+  <remove sel="//cue[@name='Boarding_Successful']/actions/do_if"/>
+  <remove sel="//cue[@name='Boarding_Successful']/actions/do_elseif"/>
+  <remove sel="//cue[@name='Boarding_Successful']/actions/do_else"/>
+  <remove sel="//include_actions[@ref='CheckBoso']"/>
+  <remove sel="//cue[@name='Research_Unlocked']/actions/include_actions"/>
+  <remove sel="//cue[@name='Boso_Arrives_Erlking_Remark']"/>
+  <remove sel="//cue[@name='Upgrade_Blueprint_Added']"/>
+  <remove sel="//cue[@name='Unhide_Research_Ticker']/conditions/check_value[@value='player.age ge (md.$LastMentorSpeak + 10min)']"/>
+  <remove sel="//cue[@name='Unhide_Research']/actions/set_value[@name='$LastResearchDescriptionTime']"/>
+  <remove sel="//cue[@name='Unhide_Research']/actions/set_value"/>
+  <remove sel="//cue[@name='Unhide_Research']/actions/do_if"/>
+  <remove sel="//cue[@name='Unhide_Research']/actions/do_elseif"/>
+  <remove sel="//cue[@name='Unhide_Research']/actions/do_else"/>
+  <remove sel="//cue[@name='Unhide_Research']/cues"/>
+  <remove sel="//cue[@name='Research_Entry_Selected']"/>
+  <replace sel="//cue[@name='Research_Finished']/actions/do_if">
+    <do_if value="not player.blueprints.{ware.ship_pir_xl_battleship_01_a}.any.exists">
+      <add_blueprints wares="ware.ship_pir_xl_battleship_01_a"/>
+    </do_if>
+  </replace>
+  <remove sel="//cue[@name='Research_Finished']/actions/do_else"/>
+  <remove sel="//cue[@name='Research_Finished']/cues"/>
+  <remove sel="//signal_cue_instantly"/>
 </diff>
