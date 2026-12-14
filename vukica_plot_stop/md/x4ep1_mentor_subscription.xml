@@ -41,6 +41,7 @@
   <replace sel="//cue[@name='Initialise']/actions/do_if/@value">player.module == 'x4ep1_gamestart_boron2' or player.module == 'x4ep1_gamestart_scientist' or $story_hq_boso or $story_hq_dal</replace>
   <replace sel="//cue[@name='Initialise']/actions/do_if/do_if[1]/@value">player.module == 'x4ep1_gamestart_boron2' or player.module == 'x4ep1_gamestart_scientist'</replace>
   <replace sel="//do_if[1]/find_station_by_true_owner/@space">player.galaxy</replace>
+  <remove sel="//do_if[@value='$HQ']/set_value[@name='$NextBosoChatTime']"/>
   <remove sel="//cue[@name='Initialise']/actions/do_elseif"/>
   <replace sel="//cue[@name='Initialise']/actions/do_else/set_value">
     <signal_cue cue="Phase_BosoOffer_Trigger"/>
@@ -235,7 +236,6 @@
                           <do_if value="$HQ">
                             <speak actor="$Boron_Mentor" line="30222061" comment="It seems to have been successful."/>
                             <unlock_achievement name="PLOT_1"/>
-                            <set_value name="$NextBosoChatTime" min="player.age + 3min" max="player.age + 5min"/>
                           </do_if>
                         </actions>
                         <cues>
@@ -421,19 +421,55 @@
   <remove sel="//cue[@name='First_Meeting']/actions/cancel_cue"/>
   <remove sel="//cue[@name='First_Meeting']/patch[@sinceversion='2']"/>
   <remove sel="//cue[@name='First_Meeting']/patch"/>
+  <remove sel="//cue[@name='First_Meeting_Next_1']/actions/do_if"/>
+  <remove sel="//cue[@name='First_Meeting_Next_1']/actions/update_mission"/>
+  <remove sel="//cue[@name='First_Meeting_Next_1']/actions/set_objective"/>
+  <remove sel="//cue[@name='Research_Opened']"/>
+  <remove sel="//cue[@name='Start_Research_Phase']"/>
+  <remove sel="//cue[@name='Boron_Default_Comm']"/>
+  <remove sel="//cue[@name='Player_Entered_Lab']"/>
+  <remove sel="//cue[@name='Boso_Room_Chatter']"/>
   <remove sel="//cue[@name='SHORTCUT_Research']"/>
-  <remove sel="//cue[@name='Phase_Research']/patch"/>
-  <replace sel="//cue[@name='Datavaults']/cues/cue/conditions/check_value/@value">@$BoronMet</replace>
-  <add sel="//cue[@name='Datavaults']/cues/cue/conditions/check_value" type="@comment">only after Boso has been met at the HQ</add>
-  <remove sel="//cue[@name='Datavaults_Create_Mission']/patch"/>
+  <remove sel="//cue[@name='Phase_Research']"/>
+  <remove sel="//cue[@name='Research_Entry_Selected']"/>
+  <replace sel="//cue[@name='Research_Started']/actions/debug_text">
+    <do_if value="event.param.iswaitingforresources and $ExcludeResearchStartedCommentList.indexof.{event.param2} == 0">
+      <signal_cue_instantly cue="RM_DeliverResources" param="event.param2"/>
+    </do_if>
+  </replace>
+  <remove sel="//cue[@name='Research_Started']/actions/do_if[@value='Start.$MissionCue.hasmission']"/>
+  <remove sel="//do_if[@value='event.param.iswaitingforresources']"/>
+  <remove sel="//cue[@name='Research_Started']/actions/do_else"/>
+  <remove sel="//cue[@name='Research_Cancelled']"/>
+  <remove sel="//cue[@name='Research_Completed']"/>
+  <remove sel="//cue[@name='Datavaults']"/>
   <remove sel="//cue[@name='RM_DeliverResources']/patch"/>
   <remove sel="//cue[@name='Patch_RM_DeliverResources_MANTIS_1326']"/>
   <remove sel="//cue[@name='RM_EngineMod_CollectPrize']/patch"/>
+  <remove sel="//cue[@name='RM_EngineMod_Delivered']/actions/speak"/>
+  <remove sel="//cue[@name='RM_ShieldMod_Done']/actions/speak"/>
+  <remove sel="//cue[@name='RM_ShipMod_Delivered']/actions/speak"/>
+  <remove sel="//cue[@name='RM_WeaponMod_Reset_Mission']/actions[1]/do_if"/>
+  <remove sel="//cue[@name='RM_WeaponMod_Delivered']/actions/speak"/>
   <remove sel="//cue[@name='RM_SETA_Mission']/patch[@sinceversion='2'][@state='complete']"/>
   <remove sel="//cue[@name='RM_SETA_Mission']/patch"/>
+  <remove sel="//cue[@name='RM_SETA_Reset_Mission']/actions[1]/do_if"/>
+  <remove sel="//cue[@name='RM_SETA_StartMission']/actions[1]/speak"/>
+  <remove sel="//cue[@name='RM_SETA_Delivered']/actions/speak"/>
   <remove sel="//cue[@name='RM_Warp_HQ_Intro_Conv_Next_Section']/cues/cue/patch[@sinceversion='2']"/>
   <remove sel="//cue[@name='RM_Warp_HQ_Intro_Conv_Next_Section']/cues/cue/patch"/>
   <remove sel="//cue[@name='RM_Warp_HQ_Beacon_Speak_End']/cues/cue/patch"/>
   <remove sel="//cue[@name='RM_Warp_HQ_Beacon_Launched_Speak_End']/cues/cue/patch"/>
   <remove sel="//patch"/>
+  <remove sel="//library[@name='HQ_Tutorial_Build']"/>
+  <remove sel="//set_value[@name='$DoesBosoSpeak']"/>
+  <remove sel="//set_value[@name='$DoneBosoSpeakLines']"/>
+  <remove sel="//cue[@name='HQ_Tutorial_Build_Storage_Boso_Spoke']"/>
+  <remove sel="//do_if[@value='$DoesBosoSpeak and not $DoneBosoSpeakLines.indexof.{30201107}']"/>
+  <remove sel="//cue[@name='HQ_Tutorial_Build_Storage_Module_Added']/actions/do_if/do_if"/>
+  <remove sel="//cue[@name='HQ_Tutorial_Build_Storage_Module_Confirmed']/actions/do_if/do_if"/>
+  <remove sel="//cue[@name='HQ_Tutorial_Build_Storage_Module_CV']/actions/do_else/do_if"/>
+  <remove sel="//cue[@name='HQ_Tutorial_Build_Storage_Module_CV']/cues/cue/actions/do_if"/>
+  <remove sel="//do_if[@value='$DoesBosoSpeak and not $DoneBosoSpeakLines.indexof.{30201115}']"/>
+  <replace sel="//cue[@name='HQ_Tutorial_Build_Storage_Menu_Highlight_Close']/delay/@exact">if HQ_Tutorial_Build_Storage_Module_CV_Map.state == cuestate.waiting then 1s else 0s</replace>
 </diff>

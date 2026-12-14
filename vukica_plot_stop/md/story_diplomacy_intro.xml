@@ -1,14 +1,102 @@
 <?xml version='1.0' encoding='utf-8'?>
 <diff>
-  <add sel="//set_value[@name='$Page']" pos="before">
-    <set_value name="$HqCompleted" exact="gamestart.storystate.story_hq_boso"/>
-  </add>
-  <replace sel="//cue[@name='Initialise']/actions/do_if/@value">$ForceCompleted or player.module == 'x4ep1_gamestart_boron2' or player.module == 'x4ep1_gamestart_scientist'</replace>
-  <add sel="//cue[@name='Initialise']/actions/do_else" pos="before">
-    <do_elseif value="player.module == 'custom_creative' and ($HqCompleted or ($HqCompleted == 0 and $ForceCompleted == 0))">
-      <signal_cue cue="Pt1_Hatikvah_Offer"/>
-    </do_elseif>
-  </add>
-  <replace sel="//cue[@name='Initialise']/actions/do_else/signal_cue/@cue">Pt10_Interloper</replace>
+  <remove sel="//actions/set_value[@name='$story_hq_dal']"/>
+  <remove sel="//actions/set_value[@name='$ForceCompleted']"/>
+  <remove sel="//set_value[@name='$Page']"/>
+  <remove sel="//set_value[@name='$MissionGroup']"/>
+  <remove sel="//set_value[@name='$PreferableHatikvahSectors']"/>
+  <remove sel="//find_sector[@name='$PreferableHatikvahSectors'][@macro='macro.cluster_29_sector001_macro']"/>
+  <remove sel="//find_sector[@name='$PreferableHatikvahSectors'][@macro='macro.cluster_08_sector001_macro']"/>
+  <remove sel="//cue[@name='Start']/actions/find_sector"/>
+  <remove sel="//actions/set_value[@name='$Hat_Station']"/>
+  <remove sel="//set_value[@name='$LentFreighter']"/>
+  <remove sel="//actions/set_value[@name='$MissionActors']"/>
+  <remove sel="//set_value[@name='$Reen_Office_Interior']"/>
+  <remove sel="//set_value[@name='$Reen_Office_Corridor']"/>
+  <remove sel="//set_value[@name='$Reen_Office_Room']"/>
+  <remove sel="//actions/set_value[@name='$MissionActors.$Dal']"/>
+  <remove sel="//create_cue_actor[@name='$Reen']"/>
+  <remove sel="//set_entity_traits[@missionactor='true'][@customhandler='true'][@entity='$Reen']"/>
+  <remove sel="//set_entity_overrides[@entity='$Reen']"/>
+  <remove sel="//actions/set_value[@name='$MissionActors.$Reen']"/>
+  <remove sel="//create_cue_actor[@name='$Partner_Manager']"/>
+  <remove sel="//set_entity_traits[@missionactor='true'][@customhandler='true'][@entity='$Partner_Manager']"/>
+  <remove sel="//actions/set_value[@name='$MissionActors.$Partner_Manager']"/>
+  <remove sel="//create_cue_actor[@name='$Cline']"/>
+  <remove sel="//set_entity_traits[@missionactor='true'][@customhandler='true'][@entity='$Cline']"/>
+  <remove sel="//set_entity_overrides[@entity='$Cline']"/>
+  <remove sel="//actions/set_value[@name='$MissionActors.$Cline']"/>
+  <remove sel="//create_cue_actor[@name='$Kat']"/>
+  <remove sel="//set_entity_traits[@missionactor='true'][@customhandler='true'][@entity='$Kat']"/>
+  <remove sel="//set_entity_overrides[@entity='$Kat']"/>
+  <remove sel="//actions/set_value[@name='$MissionActors.$Kat']"/>
+  <remove sel="//create_cue_actor[@name='$ScalePlateBoss']"/>
+  <remove sel="//set_entity_traits[@missionactor='true'][@subtitlename='true']"/>
+  <remove sel="//set_entity_overrides[@entity='$ScalePlateBoss']"/>
+  <remove sel="//actions/set_value[@name='$MissionActors.$ScalePlateBoss']"/>
+  <remove sel="//actions/set_value[@name='$DalShipID']"/>
+  <remove sel="//cue[@name='Start']/patch[@sinceversion='2']"/>
+  <remove sel="//cue[@name='Start']/patch[@sinceversion='3']"/>
+  <remove sel="//cue[@name='Start']/patch[@sinceversion='4']"/>
+  <remove sel="//patch[@sinceversion='5']"/>
+  <remove sel="//patch[@sinceversion='6']"/>
+  <remove sel="//patch[@sinceversion='7']"/>
+  <remove sel="//patch[@sinceversion='8']"/>
+  <remove sel="//cue[@name='Start']/patch"/>
+  <remove sel="//library[@name='Create_Reen_Office']"/>
+  <remove sel="//cue[@name='Conv_Started_Kat']"/>
+  <remove sel="//cue[@name='Conv_Started_Cline']"/>
+  <remove sel="//cue[@name='Initialise']"/>
+  <remove sel="//cue[@name='Force_Part']"/>
+  <remove sel="//cue[@name='Pt1_Force']"/>
+  <remove sel="//cue[@name='Pt1_Hatikvah_Offer']"/>
+  <remove sel="//cue[@name='Event_Police_Scan']"/>
+  <remove sel="//library[@name='Create_Dal_Ship']"/>
+  <remove sel="//cue[@name='Pt2_Force']"/>
+  <remove sel="//cue[@name='Pt2_Dal_Intro']"/>
+  <remove sel="//cue[@name='Pt3_Force']"/>
+  <remove sel="//cue[@name='Pt3_Going_Offensive']"/>
+  <remove sel="//cue[@name='Pt4_Force']"/>
+  <remove sel="//cue[@name='Pt4_Follow_Ship']"/>
+  <remove sel="//cue[@name='Pt5_Force']"/>
+  <remove sel="//cue[@name='Pt5_The_Meeting']"/>
+  <remove sel="//cue[@name='Pt6_Force']"/>
+  <remove sel="//cue[@name='Pt6_Drone_Cleanup']"/>
+  <remove sel="//cue[@name='Create_Gift_Station']"/>
+  <remove sel="//cue[@name='Pt7_Force']"/>
+  <remove sel="//cue[@name='Pt7_Station_Defences']"/>
+  <remove sel="//cue[@name='Pt8_Force']"/>
+  <remove sel="//cue[@name='Pt8_TheAgreement']"/>
+  <remove sel="//cue[@name='Pt8_Trigger_Scale_Plate_Characters_Disconnect']"/>
+  <remove sel="//cue[@name='Pt9_Force']"/>
+  <remove sel="//cue[@name='Pt9_Breakdown']"/>
+  <remove sel="//cue[@name='Pt10_Force']"/>
+  <remove sel="//cue[@name='Pt10_Interloper']"/>
+  <remove sel="//cue[@name='Pt11_Force']"/>
+  <remove sel="//cue[@name='Pt11_Skip']/conditions"/>
+  <remove sel="//signal_cue_instantly[@param='tag.trophy_story_diplomacy_dal']"/>
+  <replace sel="//actions[1]/debug_text">
+    <find_object_component name="$HQ_Room" macro="macro.room_gen_boronoffice_01_macro" object="player.headquarters" required="true"/>
+  </replace>
+  <replace sel="//set_value[@name='$CurrentPartCue']">
+    <include_actions ref="SetDalDefaultHQLocation"/>
+  </replace>
+  <replace sel="//cue[@name='Pt11_End']/actions[1]/set_value">
+    <set_userdata storystate="'story_hq_dal'" value="1"/>
+  </replace>
+  <remove sel="//cue[@name='Pt11_End']/actions[1]/do_if"/>
+  <remove sel="//remove_mission"/>
+  <remove sel="//cue[@name='Pt11_End']/delay"/>
+  <remove sel="//cue[@name='Pt11_End']/actions[2]"/>
+  <remove sel="//patch[@sinceversion='3']"/>
+  <remove sel="//patch"/>
+  <replace sel="//do_if[@value='Pt11_Dal_MovedIn.state == cuestate.complete']/do_if/do_if">
+    <signal_cue cue="Dal_DeskClean"/>
+  </replace>
+  <remove sel="//do_if/do_else"/>
   <replace sel="//cue[@name='Pt11_Dal_MovedIn']/@checktime">player.age</replace>
+  <remove sel="//cue[@name='Pt11_Dal_Conversation']"/>
+  <remove sel="//library[@name='Find_Hatikvah_Station']"/>
+  <remove sel="//cue[@name='Dal_RemoveDesk']"/>
+  <remove sel="//cue[@name='Patch_Userdata']"/>
 </diff>

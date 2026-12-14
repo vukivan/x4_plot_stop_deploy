@@ -181,6 +181,7 @@
   <remove sel="//sector[@sector='cluster_706_sector001_macro']/dependencies"/>
   <remove sel="//sector[@sector='cluster_708_sector001_macro']/dependencies"/>
   <remove sel="//sector[@sector='cluster_740_sector001_macro']/dependencies"/>
+  <remove sel="//gamestart[@id='custom_creative']/budget/groups/group[@id='split_situation']"/>
   <remove sel="//gamestart[@id='custom_creative']/budget/groups/group[@id='covert_ops_situation']"/>
   <remove sel="//group[@id='yaki_situation']"/>
   <remove sel="//group[@id='terraforming_situation']"/>
@@ -190,6 +191,7 @@
   <remove sel="//group[@id='timelines_situation']"/>
   <remove sel="//group[@id='hyperion_situation']"/>
   <remove sel="//group[@id='envoy_situation']"/>
+  <remove sel="//gamestart[@id='custom_creative']/budget/story[@name='{1021,12501}']"/>
   <remove sel="//story[@name='{1021,13701}']"/>
   <remove sel="//story[@name='{1021,13601}']"/>
   <remove sel="//story[@name='{1021,13611}']"/>
@@ -202,6 +204,13 @@
   <remove sel="//gamestart[@id='custom_creative']/budget/story[@name='{1021,12821}']"/>
   <remove sel="//story[@name='{1021,12901}']"/>
   <remove sel="//story[@name='{1021,13001}']"/>
+  <remove sel="//gamestart[@id='custom_creative']/budget/story[@name='{1021,12721}']"/>
+  <remove sel="//gamestart[@id='custom_creative']/budget/story[@name='{1021,12731}']"/>
+  <remove sel="//gamestart[@id='custom_creative']/budget/story[@name='{1021,12741}']"/>
+  <remove sel="//gamestart[@id='custom_creative']/budget/story[@name='{1021,12711}']"/>
+  <remove sel="//gamestart[@id='custom_creative']/budget/story[@name='{1021,12751}']"/>
+  <remove sel="//gamestart[@id='custom_creative']/budget/story[@name='{1021,12701}']"/>
+  <remove sel="//gamestart[@id='custom_creative']/budget/story[@name='{1021,13311}']/dependencies/dependency/budget[@ref='story_hq_boso']"/>
   <remove sel="//gamestart[@id='custom_creative']/budget/story[@name='{1021,13201}']"/>
   <remove sel="//gamestart[@id='custom_creative']/budget/story[@name='{1021,13211}']"/>
   <remove sel="//story[@name='{1021,13101}']"/>
