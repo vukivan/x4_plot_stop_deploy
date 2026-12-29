@@ -1,5 +1,31 @@
 <?xml version='1.0' encoding='utf-8'?>
 <diff>
+  <remove sel="//set_faction_diplomacy_exclusion[@otherfaction='faction.holyorder'][@faction='faction.paranid']"/>
+  <remove sel="//set_faction_diplomacy_exclusion[@otherfaction='faction.holyorder'][@faction='faction.buccaneers']"/>
+  <remove sel="//set_faction_diplomacy_exclusion[@otherfaction='faction.paranid'][@faction='faction.buccaneers']"/>
+  <remove sel="//cue[@name='DebugCues']"/>
+  <remove sel="//cue[@name='Setup_Remember_Dal_Check']"/>
   <remove sel="//event_cue_completed[@cue='md.X4Ep1_Mentor_Subscriptions.Other_Story_HQ_Handover']"/>
   <remove sel="//event_cue_completed[@cue='md.X4Ep1_Mentor_Subscriptions.Phase_Boron_Boso_JumpedIntoHE_Introductions']"/>
+  <remove sel="//cue[@name='Setup_Remember_Dal']"/>
+  <remove sel="//actions[2]/cancel_cue"/>
+  <add sel="//cue[@name='EmbassyCues']/actions/set_value" pos="after">
+    <set_value name="$SkipTutorials"/>
+  </add>
+  <add sel="//actions/set_value[@name='$SkipTutorials']" pos="after">
+    <set_value name="$AgentIntroductionDone"/>
+  </add>
+  <add sel="//cue[@name='EmbassyCues']/actions/set_value[@name='$AgentIntroductionDone']" pos="after">
+    <signal_cue cue="Diplomacy_EnableAllGenericActions"/>
+  </add>
+  <remove sel="//cue[@name='EmbassyIntroduction']"/>
+  <remove sel="//cue[@name='AgentManagement_Check']"/>
+  <remove sel="//cue[@name='AgentManagement']/conditions"/>
+  <remove sel="//cue[@name='AgentExpansion_AgentLimit_Research_01_Completed']/actions/signal_cue"/>
+  <remove sel="//cue[@name='AgentExpansion_AgentLimit_Research_02_Completed']/actions/signal_cue"/>
+  <remove sel="//cue[@name='AgentExpansion_BosoConfirmation']"/>
+  <remove sel="//cue[@name='AgentIntroduction']"/>
+  <remove sel="//do_if[@value='@$InterferenceActionCounter ge 2 and not $ProtocolNull_ResearchAdded?']/signal_cue"/>
+  <remove sel="//cue[@name='AgentIntroduction_ProtocolNull']"/>
+  <remove sel="//cue[@name='ProtocolNull_Researched']/actions/signal_cue_instantly"/>
 </diff>

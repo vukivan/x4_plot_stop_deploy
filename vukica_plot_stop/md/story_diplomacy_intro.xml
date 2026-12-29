@@ -73,7 +73,6 @@
   <remove sel="//cue[@name='Pt10_Force']"/>
   <remove sel="//cue[@name='Pt10_Interloper']"/>
   <remove sel="//cue[@name='Pt11_Force']"/>
-  <remove sel="//cue[@name='Pt11_Skip']/conditions"/>
   <remove sel="//signal_cue_instantly[@param='tag.trophy_story_diplomacy_dal']"/>
   <replace sel="//actions[1]/debug_text">
     <find_object_component name="$HQ_Room" macro="macro.room_gen_boronoffice_01_macro" object="player.headquarters" required="true"/>

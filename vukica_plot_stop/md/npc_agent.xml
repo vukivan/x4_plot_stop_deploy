@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<diff>
+  <remove sel="//conditions/check_value[@value='md.Story_Diplomacy_Intro.Pt11_End.state == cuestate.complete']"/>
+  <remove sel="//cue[@name='AgentsActivated_PatchCheck']"/>
+  <replace sel="//cue[@name='AgentsActivated']/conditions/check_any/check_all[1]">
+    <event_player_research_unlocked ware="ware.research_diplomacy_network"/>
+  </replace>
+  <remove sel="//cue[@name='AgentsActivated']/conditions/check_any/check_all"/>
+  <remove sel="//actions/signal_cue_instantly[@param='$AgentActor']"/>
+</diff>

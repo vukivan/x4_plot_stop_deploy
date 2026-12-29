@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<diff>
+  <remove sel="//set_value[@name='$Dal']"/>
+  <remove sel="//actions[2]/speak"/>
+  <remove sel="//cue[@name='MeetDalSpawn']"/>
+  <remove sel="//cue[@name='MeetDal']"/>
+  <remove sel="//cue[@name='RandomChatter']"/>
+  <remove sel="//cue[@name='Chatter_DalReply01']"/>
+</diff>
