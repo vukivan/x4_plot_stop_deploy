@@ -10,5 +10,7 @@
     <!-- x4ep1_gamestart_terran2 name + description (Aldrin Heritage) -->
     <t id="3000">Aldrin Heritage</t>
     <t id="3001">Your family is of Aldrin origin, bound to a world sealed off when the Gate to Aldrin shut down years ago. Whatever became of those left behind, their resolve carried through to you. Brennan's Triumph is home now, and here you make your start.</t>
+    <!-- research mission objective: obtain the item (replaces "Deliver", Boso no longer takes it) -->
+    <t id="4001">Obtain</t>
   </page>
 </language>

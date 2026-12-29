@@ -446,17 +446,257 @@
   <remove sel="//cue[@name='Datavaults']"/>
   <remove sel="//cue[@name='RM_DeliverResources']/patch"/>
   <remove sel="//cue[@name='Patch_RM_DeliverResources_MANTIS_1326']"/>
+  <replace sel="//cue[@name='RM_EngineMod_ProductionStarted']/actions[2]/do_if">
+    <do_if value="player.entity.inventory.{$InventoryWare}.count ge 1">
+      <signal_cue_instantly cue="RM_EngineMod_Deliver_Ref"/>
+    </do_if>
+  </replace>
+  <replace sel="//cue[@name='RM_EngineMod_ProductionStarted']/actions[2]/do_else/speak">
+    <signal_cue cue="RM_EngineMod_StartMission"/>
+  </replace>
+  <remove sel="//cue[@name='RM_EngineMod_ProductionStarted']/actions[2]/do_else/debug_text"/>
+  <remove sel="//cue[@name='RM_EngineMod_ProductionStarted_SpeakEnd']"/>
+  <remove sel="//cue[@name='RM_EngineMod_GoToStart']/actions/set_value[@name='RM_EngineMod_Deliver_Ref.$StartStep']"/>
+  <replace sel="//cue[@name='RM_EngineMod_GoToStart']/actions/update_mission/briefing/objective[@action='objective.deliver']/@action">objective.custom</replace>
+  <add sel="//objective[@action='objective.custom'][@step='$Step_DeliverWare']" type="@customaction">{99753,4001}</add>
+  <remove sel="//cue[@name='RM_EngineMod_GoToStart_Comment']"/>
+  <remove sel="//cue[@name='RM_EngineMod_Race_Reset']/actions[1]/do_if"/>
+  <remove sel="//cue[@name='RM_EngineMod_AtStart']/actions/do_if"/>
+  <remove sel="//cue[@name='RM_EngineMod_AtStart']/actions/do_else"/>
+  <replace sel="//cue[@name='RM_EngineMod_AtStart_Prepare']/conditions">
+    <delay exact="2s"/>
+  </replace>
+  <remove sel="//cue[@name='RM_EngineMod_AtStart_Prepare']/delay[2]"/>
+  <replace sel="//cue[@name='RM_EngineMod_AtStart_Prepare']/actions/speak">
+    <debug_text text="player.age + ' prepare for the time trial'" chance="$DebugChance"/>
+  </replace>
+  <replace sel="//cue[@name='RM_EngineMod_AtStart_GoGoGo']/conditions/event_speak_finished">
+    <event_cue_completed cue="RM_EngineMod_AtStart_Prepare"/>
+  </replace>
+  <add sel="//cue[@name='RM_EngineMod_AtStart_GoGoGo']/actions" pos="before">
+    <delay exact="3s"/>
+  </add>
+  <remove sel="//cue[@name='RM_EngineMod_TimeOut']"/>
+  <remove sel="//cue[@name='RM_EngineMod_AtDestination_Achieved']/actions"/>
+  <replace sel="//cue[@name='RM_EngineMod_AtDestination_Achieved']/cues/cue/conditions">
+    <delay exact="1s"/>
+  </replace>
+  <remove sel="//cue[@name='RM_EngineMod_AtDestination_Failed']/actions"/>
+  <replace sel="//cue[@name='RM_EngineMod_AtDestination_Failed']/cues/cue/conditions">
+    <delay exact="1s"/>
+  </replace>
+  <remove sel="//set_value[@name='RM_EngineMod_Deliver_Ref.$StartStep']"/>
+  <replace sel="//update_mission/briefing/objective[@action='objective.deliver']/@action">objective.custom</replace>
+  <add sel="//cue[@name='RM_EngineMod_TimeTrialDone']/actions/update_mission/briefing/objective[@action='objective.custom']" type="@customaction">{99753,4001}</add>
   <remove sel="//cue[@name='RM_EngineMod_CollectPrize']/patch"/>
+  <remove sel="//cue[@name='RM_EngineMod_Deliver_Ref']/@ref"/>
+  <replace sel="//cue[@name='RM_EngineMod_Deliver_Ref']/param[@name='EndSignalCue']">
+    <conditions>
+      <check_any>
+        <event_inventory_added object="player.entity"/>
+        <event_cue_signalled/>
+      </check_any>
+      <check_value value="$ResearchActive and player.entity.inventory.{$InventoryWare}.count ge 1"/>
+    </conditions>
+  </replace>
+  <replace sel="//cue[@name='RM_EngineMod_Deliver_Ref']/param[@name='MissionCue']">
+    <actions>
+      <remove_inventory entity="player.entity" ware="$InventoryWare" exact="1"/>
+      <signal_cue cue="RM_EngineMod_Delivered"/>
+    </actions>
+  </replace>
+  <remove sel="//cue[@name='RM_EngineMod_Deliver_Ref']/param[@name='StartStep']"/>
+  <remove sel="//cue[@name='RM_EngineMod_Deliver_Ref']/param[@name='IsPassive']"/>
+  <remove sel="//cue[@name='RM_EngineMod_Deliver_Ref']/param[@name='WaresTableParam']"/>
+  <remove sel="//cue[@name='RM_EngineMod_Deliver_Ref']/param[@name='DeliveryNPC']"/>
+  <remove sel="//cue[@name='RM_EngineMod_Deliver_Ref']/param[@name='ProgressBarText']"/>
+  <remove sel="//cue[@name='RM_EngineMod_Deliver_Ref']/param[@name='ConversationOptionText']"/>
+  <remove sel="//cue[@name='RM_EngineMod_Deliver_Ref']/param[@name='ConversationTipText']"/>
+  <remove sel="//cue[@name='RM_EngineMod_Deliver_Ref']/param[@name='PlaceNPC']"/>
+  <remove sel="//cue[@name='RM_EngineMod_Deliver_Ref']/param"/>
+  <remove sel="//cue[@name='RM_EngineMod_Delivered']/actions/debug_text"/>
   <remove sel="//cue[@name='RM_EngineMod_Delivered']/actions/speak"/>
+  <replace sel="//cue[@name='RM_EngineMod_Delivered']/actions/remove_mission">
+    <do_if value="$MissionCue.hasmission">
+      <remove_mission cue="$MissionCue" type="completed"/>
+    </do_if>
+  </replace>
+  <replace sel="//cue[@name='RM_ShieldMod_ProductionStarted']/actions[2]/speak">
+    <signal_cue cue="RM_ShieldMod_StartMission"/>
+  </replace>
+  <remove sel="//cue[@name='RM_ShieldMod_ProductionStarted']/actions[2]/debug_text"/>
+  <remove sel="//cue[@name='RM_ShieldMod_ProductionStarted_SpeakEnd']"/>
+  <remove sel="//do_if/do_if/do_if/speak"/>
+  <remove sel="//do_if/do_else/do_if/do_if/speak"/>
   <remove sel="//cue[@name='RM_ShieldMod_Done']/actions/speak"/>
+  <remove sel="//set_value[@name='$DeliverStep']"/>
+  <replace sel="//cue[@name='RM_ShipMod_ProductionStarted']/actions[2]/do_if">
+    <do_if value="player.entity.inventory.{$InventoryWare}.count ge 1">
+      <signal_cue_instantly cue="RM_ShipMod_Deliver_Ref"/>
+    </do_if>
+  </replace>
+  <replace sel="//cue[@name='RM_ShipMod_ProductionStarted']/actions[2]/do_else/speak">
+    <signal_cue cue="RM_ShipMod_StartMission"/>
+  </replace>
+  <remove sel="//cue[@name='RM_ShipMod_ProductionStarted']/actions[2]/do_else/debug_text"/>
+  <remove sel="//cue[@name='RM_ShipMod_ProductionStarted_SpeakEnd']"/>
+  <remove sel="//set_value[@name='RM_ShipMod_Deliver_Ref.$StartStep']"/>
+  <replace sel="//actions/do_if/create_mission/briefing/objective/@action">objective.custom</replace>
+  <add sel="//actions/do_if/create_mission/briefing/objective" type="@customaction">{99753,4001}</add>
+  <replace sel="//do_if[@value='$Contact.exists'][2]/create_mission/briefing/objective[@action='objective.deliver']/@action">objective.custom</replace>
+  <add sel="//do_if[@value='$Contact.exists'][2]/create_mission/briefing/objective[@action='objective.custom']" type="@customaction">{99753,4001}</add>
+  <remove sel="//cue[@name='RM_ShipMod_Deliver_Ref']/@ref"/>
+  <replace sel="//cue[@name='RM_ShipMod_Deliver_Ref']/param[@name='EndSignalCue']">
+    <conditions>
+      <check_any>
+        <event_inventory_added object="player.entity"/>
+        <event_cue_signalled/>
+      </check_any>
+      <check_value value="$ResearchActive and player.entity.inventory.{$InventoryWare}.count ge 1"/>
+    </conditions>
+  </replace>
+  <replace sel="//cue[@name='RM_ShipMod_Deliver_Ref']/param[@name='MissionCue']">
+    <actions>
+      <remove_inventory entity="player.entity" ware="$InventoryWare" exact="1"/>
+      <signal_cue cue="RM_ShipMod_Delivered"/>
+    </actions>
+  </replace>
+  <remove sel="//cue[@name='RM_ShipMod_Deliver_Ref']/param[@name='StartStep']"/>
+  <remove sel="//cue[@name='RM_ShipMod_Deliver_Ref']/param[@name='IsPassive']"/>
+  <remove sel="//cue[@name='RM_ShipMod_Deliver_Ref']/param[@name='WaresTableParam']"/>
+  <remove sel="//cue[@name='RM_ShipMod_Deliver_Ref']/param[@name='DeliveryNPC']"/>
+  <remove sel="//cue[@name='RM_ShipMod_Deliver_Ref']/param[@name='ProgressBarText']"/>
+  <remove sel="//cue[@name='RM_ShipMod_Deliver_Ref']/param[@name='ConversationOptionText']"/>
+  <remove sel="//cue[@name='RM_ShipMod_Deliver_Ref']/param[@name='ConversationTipText']"/>
+  <remove sel="//cue[@name='RM_ShipMod_Deliver_Ref']/param[@name='PlaceNPC']"/>
+  <remove sel="//cue[@name='RM_ShipMod_Deliver_Ref']/param"/>
   <remove sel="//cue[@name='RM_ShipMod_Delivered']/actions/speak"/>
-  <remove sel="//cue[@name='RM_WeaponMod_Reset_Mission']/actions[1]/do_if"/>
+  <replace sel="//cue[@name='RM_ShipMod_Delivered']/actions/remove_mission">
+    <do_if value="$MissionCue.hasmission">
+      <remove_mission cue="$MissionCue" type="completed"/>
+    </do_if>
+  </replace>
+  <replace sel="//actions[2]/do_if/speak">
+    <do_if value="player.entity.inventory.{$InventoryWare}.count ge 1">
+      <signal_cue_instantly cue="RM_WeaponMod_Deliver_Ref"/>
+    </do_if>
+  </replace>
+  <replace sel="//actions[2]/do_if/debug_text">
+    <do_else>
+      <signal_cue cue="RM_WeaponMod_StartMission"/>
+    </do_else>
+  </replace>
+  <remove sel="//cue[@name='RM_WeaponMod_ProductionStarted']/actions[2]/do_else"/>
+  <add sel="//cue[@name='RM_WeaponMod_Reset_Mission']/actions[1]/do_if" pos="before">
+    <debug_text text="player.age + ' $MissionSuspendedTime has passed. ' + (if $ResearchActive then 'activate mission' else 'research no currently active')" chance="$DebugChance"/>
+  </add>
+  <replace sel="//cue[@name='RM_WeaponMod_Reset_Mission']/actions[1]/do_if/speak">
+    <do_if value="player.entity.inventory.{$InventoryWare}.count ge 1">
+      <signal_cue_instantly cue="RM_WeaponMod_Deliver_Ref"/>
+    </do_if>
+  </replace>
+  <add sel="//cue[@name='RM_WeaponMod_Reset_Mission']/actions[1]/do_if/do_if" pos="after">
+    <do_else>
+      <signal_cue cue="RM_WeaponMod_StartMission"/>
+    </do_else>
+  </add>
+  <remove sel="//cue[@name='RM_WeaponMod_Reset_Mission']/actions[1]/debug_text[@chance='$DebugChance'][2]"/>
+  <remove sel="//cue[@name='RM_WeaponMod_ProductionStarted_SpeakEnd']"/>
+  <replace sel="//cue[@name='RM_WeaponMod_StartMission']/actions/create_mission/briefing/objective[@action='objective.deliver']/@action">objective.custom</replace>
+  <add sel="//actions/create_mission/briefing/objective[@action='objective.custom']" type="@customaction">{99753,4001}</add>
+  <remove sel="//reset_cue[@cue='RM_WeaponMod_Approaching_Lockbox']"/>
+  <remove sel="//cue[@name='RM_WeaponMod_Approaching_Lockbox']"/>
+  <remove sel="//cue[@name='RM_WeaponMod_Lockbox_Content_Dropped']/actions/do_if"/>
+  <remove sel="//do_for_each/do_if/do_if/speak"/>
+  <replace sel="//cue[@name='RM_WeaponMod_Lockboxes_Destroyed']/actions/do_if/@value">$UnopenedLockboxes.count == 0 and $DroppedObjects.count == 0 and player.entity.inventory.{$InventoryWare}.count == 0</replace>
+  <remove sel="//cue[@name='RM_WeaponMod_Lockboxes_Destroyed']/actions/do_if/speak"/>
+  <replace sel="//cue[@name='RM_WeaponMod_Lockboxes_Destroyed']/actions/do_elseif/@value">not $CacheDestroyed and player.entity.inventory.{$InventoryWare}.count ge 1 and @event.param.isplayerowned</replace>
+  <remove sel="//do_elseif/speak"/>
+  <replace sel="//cue[@name='RM_WeaponMod_Drop_Collected']/actions/do_if">
+    <signal_cue_instantly cue="RM_WeaponMod_Deliver_Ref" param="['set_passive', false]"/>
+  </replace>
+  <remove sel="//cue[@name='RM_WeaponMod_Deliver_Ref']/@ref"/>
+  <replace sel="//cue[@name='RM_WeaponMod_Deliver_Ref']/param[@name='EndSignalCue']">
+    <conditions>
+      <check_any>
+        <event_inventory_added object="player.entity"/>
+        <event_cue_signalled/>
+      </check_any>
+      <check_value value="$ResearchActive and player.entity.inventory.{$InventoryWare}.count ge 1"/>
+    </conditions>
+  </replace>
+  <replace sel="//cue[@name='RM_WeaponMod_Deliver_Ref']/param[@name='MissionCue']">
+    <actions>
+      <remove_inventory entity="player.entity" ware="$InventoryWare" exact="1"/>
+      <signal_cue cue="RM_WeaponMod_Delivered"/>
+    </actions>
+  </replace>
+  <remove sel="//cue[@name='RM_WeaponMod_Deliver_Ref']/param[@name='StartStep']"/>
+  <remove sel="//cue[@name='RM_WeaponMod_Deliver_Ref']/param[@name='IsPassive']"/>
+  <remove sel="//cue[@name='RM_WeaponMod_Deliver_Ref']/param[@name='WaresTableParam']"/>
+  <remove sel="//cue[@name='RM_WeaponMod_Deliver_Ref']/param[@name='DeliveryNPC']"/>
+  <remove sel="//cue[@name='RM_WeaponMod_Deliver_Ref']/param[@name='ProgressBarText']"/>
+  <remove sel="//cue[@name='RM_WeaponMod_Deliver_Ref']/param[@name='ConversationOptionText']"/>
+  <remove sel="//cue[@name='RM_WeaponMod_Deliver_Ref']/param[@name='ConversationTipText']"/>
+  <remove sel="//cue[@name='RM_WeaponMod_Deliver_Ref']/param[@name='PlaceNPC']"/>
+  <remove sel="//cue[@name='RM_WeaponMod_Deliver_Ref']/param"/>
   <remove sel="//cue[@name='RM_WeaponMod_Delivered']/actions/speak"/>
+  <replace sel="//cue[@name='RM_WeaponMod_Delivered']/actions/remove_mission">
+    <do_if value="$MissionCue.hasmission">
+      <remove_mission cue="$MissionCue" type="completed"/>
+    </do_if>
+  </replace>
+  <add sel="//cue[@name='RM_SETA']/actions/add_encyclopedia_entry" pos="before">
+    <set_value name="$DeliveredParts" exact="[]"/>
+  </add>
   <remove sel="//cue[@name='RM_SETA_Mission']/patch[@sinceversion='2'][@state='complete']"/>
   <remove sel="//cue[@name='RM_SETA_Mission']/patch"/>
-  <remove sel="//cue[@name='RM_SETA_Reset_Mission']/actions[1]/do_if"/>
-  <remove sel="//cue[@name='RM_SETA_StartMission']/actions[1]/speak"/>
+  <remove sel="//cue[@name='RM_SETA_Delivery_Trigger']"/>
+  <replace sel="//cue[@name='RM_SETA_ProductionStarted']/actions[2]/speak">
+    <signal_cue_instantly cue="RM_SETA_Deliver_Ref_2"/>
+  </replace>
+  <remove sel="//actions[2]/debug_text"/>
+  <remove sel="//cue[@name='RM_SETA_ProductionAborted']/actions/do_if[@value='not $MissionSuspendedTime']"/>
+  <remove sel="//cue[@name='RM_SETA_ProductionAborted']/actions/reset_cue"/>
+  <replace sel="//cue[@name='RM_SETA_SuspendMission']/@name">RM_SETA_Deliver_Ref_2</replace>
+  <remove sel="//cue[@name='RM_SETA_Mission']/cues/cue[@name='RM_SETA_Deliver_Ref_2']/@instantiate"/>
+  <replace sel="//cue[@name='RM_SETA_Deliver_Ref_2']/conditions/event_cue_signalled">
+    <check_any>
+      <event_inventory_added object="player.entity"/>
+      <event_cue_signalled/>
+    </check_any>
+  </replace>
+  <add sel="//cue[@name='RM_SETA_Deliver_Ref_2']/conditions/check_any" pos="after">
+    <check_value value="$ResearchActive and (player.entity.inventory.{ware.inv_damagedsingularityengine}.count ge 1 or player.entity.inventory.{ware.inv_programmablefieldarray}.count ge 1 or player.entity.inventory.{ware.inv_fluxcapacitor}.count ge 1)"/>
+  </add>
+  <replace sel="//cue[@name='RM_SETA_Deliver_Ref_2']/actions/set_value">
+    <do_for_each name="$Part" in="[ware.inv_damagedsingularityengine, ware.inv_programmablefieldarray, ware.inv_fluxcapacitor]">
+      <do_if value="not $DeliveredParts.indexof.{$Part} and player.entity.inventory.{$Part}.count ge 1">
+        <remove_inventory entity="player.entity" ware="$Part" exact="1"/>
+        <append_to_list name="$DeliveredParts" exact="$Part"/>
+      </do_if>
+    </do_for_each>
+  </replace>
+  <replace sel="//cue[@name='RM_SETA_Deliver_Ref_2']/actions/signal_cue_instantly">
+    <do_if value="$DeliveredParts.count ge 3">
+      <signal_cue cue="RM_SETA_Delivered"/>
+    </do_if>
+  </replace>
+  <add sel="//cue[@name='RM_SETA_Deliver_Ref_2']/actions/do_if" pos="after">
+    <do_else>
+      <reset_cue cue="RM_SETA_Deliver_Ref_2"/>
+    </do_else>
+  </add>
+  <remove sel="//cue[@name='RM_SETA_Reset_Mission']"/>
+  <remove sel="//cue[@name='RM_SETA_ProductionStarted_SpeakEnd']"/>
+  <remove sel="//cue[@name='RM_SETA_StartMission']"/>
+  <remove sel="//cue[@name='RM_SETA_Deliver_Ref_2_Start']"/>
   <remove sel="//cue[@name='RM_SETA_Delivered']/actions/speak"/>
+  <replace sel="//cue[@name='RM_SETA_Delivered']/actions/remove_mission">
+    <do_if value="$MissionCue.hasmission">
+      <remove_mission cue="$MissionCue" type="completed"/>
+    </do_if>
+  </replace>
   <remove sel="//cue[@name='RM_Warp_HQ_Intro_Conv_Next_Section']/cues/cue/patch[@sinceversion='2']"/>
   <remove sel="//cue[@name='RM_Warp_HQ_Intro_Conv_Next_Section']/cues/cue/patch"/>
   <remove sel="//cue[@name='RM_Warp_HQ_Beacon_Speak_End']/cues/cue/patch"/>
